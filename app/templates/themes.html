@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Темы</h2>
+<a href="{{ url_for('add_theme') }}" class="btn btn-primary mb-3">Добавить тему</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Код</th>
+            <th>Название</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for theme in themes %}
+        <tr>
+            <td>{{ theme.code }}</td>
+            <td>{{ theme.name }}</td>
+            <td>
+                <form method="POST" action="{{ url_for('delete_theme', code=theme.code) }}" 
+                      onsubmit="return confirm('Удалить тему?');" style="display: inline;">
+                    <button type="submit" class="btn btn-danger btn-sm">Удалить</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

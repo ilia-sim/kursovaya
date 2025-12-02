@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Добавить книгу</h2>
+<form method="POST">
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label for="code" class="form-label">Код книги</label>
+            <input type="number" class="form-control" id="code" name="code" required>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label for="name" class="form-label">Название</label>
+            <input type="text" class="form-control" id="name" name="name" required>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label for="author" class="form-label">Автор</label>
+            <input type="text" class="form-control" id="author" name="author" required>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label for="publisher" class="form-label">Издатель</label>
+            <input type="text" class="form-control" id="publisher" name="publisher" required>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label for="library_code" class="form-label">Библиотека</label>
+            <select class="form-select" id="library_code" name="library_code" required>
+                <option value="">Выберите библиотеку</option>
+                {% for library in libraries %}
+                <option value="{{ library.code }}">{{ library.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label for="theme_code" class="form-label">Тема</label>
+            <select class="form-select" id="theme_code" name="theme_code" required>
+                <option value="">Выберите тему</option>
+                {% for theme in themes %}
+                <option value="{{ theme.code }}">{{ theme.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+    
+    <div class="mb-3">
+        <label for="publication_adress" class="form-label">Адрес публикации</label>
+        <input type="text" class="form-control" id="publication_adress" name="publication_adress" required>
+    </div>
+    
+    <button type="submit" class="btn btn-primary">Добавить</button>
+    <a href="{{ url_for('books') }}" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}

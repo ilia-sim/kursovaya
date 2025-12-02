@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Книги, выданные сегодня</h2>
+
+{% if books %}
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Код</th>
+            <th>Название</th>
+            <th>Автор</th>
+            <th>Количество выдач</th>
+            <th>Дата выдачи</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for book in books %}
+        <tr>
+            <td>{{ book.code }}</td>
+            <td>{{ book.name }}</td>
+            <td>{{ book.author }}</td>
+            <td>{{ book.count }}</td>
+            <td>{{ book.give_date }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="alert alert-info">Сегодня книги не выдавались</div>
+{% endif %}
+{% endblock %}

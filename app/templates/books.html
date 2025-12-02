@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Книги</h2>
+<a href="{{ url_for('add_book') }}" class="btn btn-primary mb-3">Добавить книгу</a>
+
+<div class="row mb-3">
+    <div class="col-md-6">
+        <input type="text" id="searchInput" class="form-control" placeholder="Поиск книг...">
+    </div>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Код</th>
+            <th>Название</th>
+            <th>Автор</th>
+            <th>Библиотека</th>
+            <th>Тема</th>
+            <th>Издатель</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody id="booksTable">
+        {% for book in books %}
+        <tr>
+            <td>{{ book.code }}</td>
+            <td>{{ book.name }}</td>
+            <td>{{ book.author }}</td>
+            <td>{{ book.library_name }}</td>
+            <td>{{ book.theme_name }}</td>
+            <td>{{ book.publisher }}</td>
+            <td>
+                <form method="POST" action="{{ url_for('delete_book', code=book.code) }}" 
+                      onsubmit="return confirm('Удалить книгу?');" style="display: inline;">
+                    <button type="submit" class="btn btn-danger btn-sm">Удалить</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('searchInput').addEventListener('input', function() {
+    const query = this.value;
+    if (query.length < 2) return;
+    
+    fetch(`/api/search/books?q=${encodeURIComponent(query)}`)
+        .then(response => response.json())
+        .then(data => {
+            const tbody = document.getElementById('booksTable');
+            tbody.innerHTML = '';
+            
+            data.forEach(book => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${book.code}</td>
+                    <td>${book.name}</td>
+                    <td>${book.author}</td>
+                    <td>${book.library}</td>
+                    <td>${book.theme}</td>
+                    <td>
+                        <form method="POST" action="/book/${book.code}/delete" 
+                              onsubmit="return confirm('Удалить книгу?');" style="display: inline;">
+                            <button type="submit" class="btn btn-danger btn-sm">Удалить</button>
+                        </form>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        });
+});
+</script>
+{% endblock %}

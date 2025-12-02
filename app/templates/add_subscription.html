@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Оформить подписку</h2>
+<form method="POST">
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label for="library_code" class="form-label">Библиотека</label>
+            <select class="form-select" id="library_code" name="library_code" required>
+                <option value="">Выберите библиотеку</option>
+                {% for library in libraries %}
+                <option value="{{ library.code }}">{{ library.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label for="book_code" class="form-label">Книга</label>
+            <select class="form-select" id="book_code" name="book_code" required>
+                <option value="">Выберите книгу</option>
+                {% for book in books %}
+                <option value="{{ book.code }}">{{ book.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label for="reader_code" class="form-label">Читатель</label>
+            <select class="form-select" id="reader_code" name="reader_code" required>
+                <option value="">Выберите читателя</option>
+                {% for reader in readers %}
+                <option value="{{ reader.code }}">{{ reader.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label for="advance" class="form-label">Залог</label>
+            <input type="number" class="form-control" id="advance" name="advance" value="0">
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label for="give_date" class="form-label">Дата выдачи</label>
+            <input type="datetime-local" class="form-control" id="give_date" name="give_date" required>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label for="return_date" class="form-label">Дата возврата</label>
+            <input type="datetime-local" class="form-control" id="return_date" name="return_date" required>
+        </div>
+    </div>
+    
+    <button type="submit" class="btn btn-primary">Оформить</button>
+    <a href="{{ url_for('subscriptions') }}" class="btn btn-secondary">Отмена</a>
+</form>
+
+<script>
+// Установка дат по умолчанию
+document.getElementById('give_date').value = new Date().toISOString().slice(0, 16);
+let returnDate = new Date();
+returnDate.setDate(returnDate.getDate() + 30);
+document.getElementById('return_date').value = returnDate.toISOString().slice(0, 16);
+</script>
+{% endblock %}

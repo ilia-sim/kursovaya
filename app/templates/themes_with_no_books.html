@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Темы без книг</h2>
+
+{% if themes %}
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Код</th>
+            <th>Название</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for theme in themes %}
+        <tr>
+            <td>{{ theme.code }}</td>
+            <td>{{ theme.name }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="alert alert-success">Все темы содержат книги</div>
+{% endif %}
+{% endblock %}

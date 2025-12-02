@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Подписки</h2>
+<a href="{{ url_for('add_subscription') }}" class="btn btn-primary mb-3">Оформить подписку</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Дата выдачи</th>
+            <th>Дата возврата</th>
+            <th>Библиотека</th>
+            <th>Книга</th>
+            <th>Читатель</th>
+            <th>Залог</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for sub in subscriptions %}
+        <tr>
+            <td>{{ sub.give_date }}</td>
+            <td>{{ sub.return_date }}</td>
+            <td>{{ sub.library_name }}</td>
+            <td>{{ sub.book_name }}</td>
+            <td>{{ sub.reader_name }}</td>
+            <td>{{ sub.advance }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
