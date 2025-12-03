@@ -24,25 +24,25 @@
                 <div class="position-sticky pt-3">
                     <ul class="nav flex-column">
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ url_for('libraries') }}">Библиотеки</a>
+                            <a class="nav-link" href="{{ url_for('libraries.libraries') }}">Библиотеки</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ url_for('themes') }}">Темы</a>
+                            <a class="nav-link" href="{{ url_for('themes.themes') }}">Темы</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ url_for('books') }}">Книги</a>
+                            <a class="nav-link" href="{{ url_for('books.books') }}">Книги</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ url_for('readers') }}">Читатели</a>
+                            <a class="nav-link" href="{{ url_for('readers.readers') }}">Читатели</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ url_for('subscriptions') }}">Подписки</a>
+                            <a class="nav-link" href="{{ url_for('subscriptions.subscriptions') }}">Подписки</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ url_for('books_given_today') }}">Книги сегодня</a>
+                            <a class="nav-link" href="{{ url_for('reports.books_given_today') }}">Книги сегодня</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ url_for('themes_with_no_books') }}">Темы без книг</a>
+                            <a class="nav-link" href="{{ url_for('reports.themes_with_no_books') }}">Темы без книг</a>
                         </li>
                     </ul>
                 </div>

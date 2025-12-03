@@ -2,7 +2,7 @@
 
 {% block content %}
 <h2>Библиотеки</h2>
-<a href="{{ url_for('add_library') }}" class="btn btn-primary mb-3">Добавить библиотеку</a>
+<a href="{{ url_for('libraries.add_library') }}" class="btn btn-primary mb-3">Добавить библиотеку</a>
 
 <table class="table table-striped">
     <thead>
@@ -20,7 +20,7 @@
             <td>{{ library.name }}</td>
             <td>{{ library.address }}</td>
             <td>
-                <form method="POST" action="{{ url_for('delete_library', code=library.code) }}"
+                <form method="POST" action="{{ url_for('libraries.delete_library', code=library.code) }}"
                       onsubmit="return confirm('Удалить библиотеку?');" style="display: inline;">
                     <button type="submit" class="btn btn-danger btn-sm">Удалить</button>
                 </form>

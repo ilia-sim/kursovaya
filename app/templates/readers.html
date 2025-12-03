@@ -2,7 +2,7 @@
 
 {% block content %}
 <h2>Читатели</h2>
-<a href="{{ url_for('add_reader') }}" class="btn btn-primary mb-3">Добавить читателя</a>
+<a href="{{ url_for('readers.add_reader') }}" class="btn btn-primary mb-3">Добавить читателя</a>
 
 <table class="table table-striped">
     <thead>
@@ -22,7 +22,7 @@
             <td>{{ reader.address }}</td>
             <td>{{ reader.phone_number }}</td>
             <td>
-                <form method="POST" action="{{ url_for('delete_reader', code=reader.code) }}" 
+                <form method="POST" action="{{ url_for('readers.delete_reader', code=reader.code) }}"
                       onsubmit="return confirm('Удалить читателя?');" style="display: inline;">
                     <button type="submit" class="btn btn-danger btn-sm">Удалить</button>
                 </form>

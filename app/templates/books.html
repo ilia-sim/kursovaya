@@ -2,7 +2,7 @@
 
 {% block content %}
 <h2>Книги</h2>
-<a href="{{ url_for('add_book') }}" class="btn btn-primary mb-3">Добавить книгу</a>
+<a href="{{ url_for('books.add_book') }}" class="btn btn-primary mb-3">Добавить книгу</a>
 
 <div class="row mb-3">
     <div class="col-md-6">
@@ -32,7 +32,7 @@
             <td>{{ book.theme_name }}</td>
             <td>{{ book.publisher }}</td>
             <td>
-                <form method="POST" action="{{ url_for('delete_book', code=book.code) }}" 
+                <form method="POST" action="{{ url_for('books.delete_book', code=book.code) }}"
                       onsubmit="return confirm('Удалить книгу?');" style="display: inline;">
                     <button type="submit" class="btn btn-danger btn-sm">Удалить</button>
                 </form>

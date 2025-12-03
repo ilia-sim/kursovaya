@@ -2,7 +2,7 @@
 
 {% block content %}
 <h2>Темы</h2>
-<a href="{{ url_for('add_theme') }}" class="btn btn-primary mb-3">Добавить тему</a>
+<a href="{{ url_for('themes.add_theme') }}" class="btn btn-primary mb-3">Добавить тему</a>
 
 <table class="table table-striped">
     <thead>
@@ -18,7 +18,7 @@
             <td>{{ theme.code }}</td>
             <td>{{ theme.name }}</td>
             <td>
-                <form method="POST" action="{{ url_for('delete_theme', code=theme.code) }}" 
+                <form method="POST" action="{{ url_for('themes.delete_theme', code=theme.code) }}"
                       onsubmit="return confirm('Удалить тему?');" style="display: inline;">
                     <button type="submit" class="btn btn-danger btn-sm">Удалить</button>
                 </form>
